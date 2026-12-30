@@ -1,0 +1,6 @@
+{
+  "name": "AcadMetrix — Multi-Institution B.Tech Admission & Analytics Platform",
+  "description": "Single-college B.Tech engineering admissions, encrypted 9-portal admin setup, waitlist lifecycle, KEAM qualification workflows, real-time analytics, and administrative communication platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
