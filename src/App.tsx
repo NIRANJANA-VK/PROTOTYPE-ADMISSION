@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useState } from 'react';
 import {
   Archive,
   CheckCircle2,
-  Database,
   EyeOff,
   KeyRound,
   LayoutDashboard,
@@ -63,7 +62,6 @@ import {
   ArchiveDownloadMode,
   ArchiveSessionModal,
 } from './components/ArchiveSessionModal';
-import { SupabaseSchemaModal } from './components/SupabaseSchemaModal';
 
 export default function App() {
   // Single-College Configuration (null until Initial Setup completes or ?autostart=1)
@@ -98,7 +96,6 @@ export default function App() {
   const [isChangePasswordOpen, setIsChangePasswordOpen] = useState(false);
   const [isMessagingOpen, setIsMessagingOpen] = useState(false);
   const [isArchiveModalOpen, setIsArchiveModalOpen] = useState(false);
-  const [isSchemaModalOpen, setIsSchemaModalOpen] = useState(false);
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
 
   // Workflow Status Toast Notice
@@ -545,13 +542,6 @@ export default function App() {
           >
             Session Archives ({archives.length})
           </button>
-          <button
-            type="button"
-            onClick={() => setIsSchemaModalOpen(true)}
-            className="hover:text-slate-900 hover:underline transition-colors whitespace-nowrap shrink-0"
-          >
-            Supabase SQL
-          </button>
           {isCurrentPortalUnlocked && (
             <button
               type="button"
@@ -714,15 +704,6 @@ export default function App() {
                 <KeyRound className="h-3.5 w-3.5 text-[#1E3A8A]" />
                 <span>Change {activePortal} Password</span>
               </button>
-
-              <button
-                type="button"
-                onClick={() => setIsSchemaModalOpen(true)}
-                className="flex w-full items-center gap-2 rounded-md border border-slate-200 bg-white px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-50"
-              >
-                <Database className="h-3.5 w-3.5 text-slate-500" />
-                <span>Supabase SQL &amp; RLS</span>
-              </button>
             </div>
           </div>
         </aside>
@@ -839,7 +820,6 @@ export default function App() {
               onNavigateToPortal={(p) => setActivePortal(p)}
               onOpenMessaging={() => setIsMessagingOpen(true)}
               onOpenArchiveModal={() => setIsArchiveModalOpen(true)}
-              onOpenSchemaModal={() => setIsSchemaModalOpen(true)}
             />
           ) : activePortal === 'ADMISSION' ? (
             <AdmissionPortalView
@@ -885,7 +865,7 @@ export default function App() {
               <span>AcadMetrix Single-College B.Tech Admission &amp; Analytics Platform</span>
               <span className="mx-2">·</span>
               <span>
-                Frontend Demonstration Mode: Sample records synced in memory (Supabase SQL &amp; RLS ready)
+                Frontend Session Mode: Records &amp; analytics managed in browser memory
               </span>
             </div>
             <div className="flex items-center gap-4">
@@ -895,13 +875,6 @@ export default function App() {
                 className="font-medium text-emerald-700 hover:underline"
               >
                 View Setup Lock Status
-              </button>
-              <button
-                type="button"
-                onClick={() => setIsSchemaModalOpen(true)}
-                className="font-medium text-[#1E3A8A] hover:underline"
-              >
-                Supabase Single-College SQL
               </button>
             </div>
           </footer>
@@ -947,11 +920,6 @@ export default function App() {
         onArchiveAndStartNewSession={handleArchiveAndStartNewSession}
         onSelectArchiveToView={setActiveArchiveViewId}
         onRestoreDemoSampleData={handleRestoreDemoSampleData}
-      />
-
-      <SupabaseSchemaModal
-        isOpen={isSchemaModalOpen}
-        onClose={() => setIsSchemaModalOpen(false)}
       />
     </div>
   );

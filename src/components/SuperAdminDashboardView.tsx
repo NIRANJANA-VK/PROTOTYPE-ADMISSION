@@ -13,7 +13,6 @@ import {
   Archive,
   ArrowUpRight,
   BarChart3,
-  Database,
   FileArchive,
   FileSpreadsheet,
   FileText,
@@ -51,7 +50,6 @@ interface SuperAdminDashboardViewProps {
   onNavigateToPortal: (portal: PortalId) => void;
   onOpenMessaging: () => void;
   onOpenArchiveModal: () => void;
-  onOpenSchemaModal: () => void;
 }
 
 export const SuperAdminDashboardView: React.FC<SuperAdminDashboardViewProps> = ({
@@ -62,7 +60,6 @@ export const SuperAdminDashboardView: React.FC<SuperAdminDashboardViewProps> = (
   onNavigateToPortal,
   onOpenMessaging,
   onOpenArchiveModal,
-  onOpenSchemaModal,
 }) => {
   const [deptSectionMode, setDeptSectionMode] = useState<'ALL' | DepartmentCode>('CSE');
 
@@ -168,14 +165,6 @@ export const SuperAdminDashboardView: React.FC<SuperAdminDashboardViewProps> = (
               and NRI (from KEAM Not Qualified)
             </p>
           </div>
-          <button
-            type="button"
-            onClick={onOpenSchemaModal}
-            className="flex items-center gap-1.5 text-xs font-medium text-[#1E3A8A] hover:underline"
-          >
-            <Database className="h-3.5 w-3.5" />
-            <span>Supabase Single-College SQL &amp; RLS</span>
-          </button>
         </div>
 
         <LifecycleAnalyticsPanel
